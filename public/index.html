@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divi — Friend from Planet K</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div id="sparkles"></div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/divi-avatar.png" alt="Divi" class="brand-avatar" />
+      <div class="brand-text">
+        <h1>Divi</h1>
+        <p>your friend from Planet K 🪐</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="voiceToggle" class="pill" title="Toggle voice">🔊 AI voice</button>
+      <button id="parentsBtn" class="pill parents">🛡️ For Parents</button>
+    </div>
+  </header>
+
+  <!-- Welcome overlay -->
+  <div id="welcome" class="overlay">
+    <div class="welcome-card">
+      <img src="assets/divi-avatar.png" alt="Divi" class="welcome-avatar" />
+      <h2>Beep-boop! I'm Divi!</h2>
+      <p>I flew all the way from <b>Planet K</b> to meet you. What's your name?</p>
+      <input id="kidName" type="text" maxlength="20" placeholder="Type your name…" />
+      <button id="startBtn" class="big-btn">🚀 Let's be friends!</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main id="main">
+    <section class="stage">
+      <div class="divi-wrap">
+        <img src="assets/divi-avatar.png" alt="Divi" id="diviAvatar" class="divi-avatar" />
+        <div class="divi-bubble" id="diviBubble">Hi friend! 👋</div>
+        <div class="divi-shadow"></div>
+      </div>
+      <div class="scene-art">
+        <img src="assets/planet-k.png" alt="Planet K" id="sceneImg" class="scene-img" />
+        <p class="scene-caption" id="sceneCaption">Welcome to Planet K!</p>
+      </div>
+    </section>
+
+    <section class="chat-panel">
+      <div id="chat" class="chat"></div>
+      <div class="typing" id="typing" hidden><span></span><span></span><span></span></div>
+
+      <div class="input-bar">
+        <button id="micBtn" class="round-btn" title="Talk to Divi">🎤</button>
+        <input id="input" type="text" placeholder="Say something to Divi…" maxlength="500" autocomplete="off" />
+        <button id="sendBtn" class="round-btn send" title="Send">➤</button>
+      </div>
+      <p class="hint">Try saying: <i>“make it rain stars!”</i> or <i>“I love dinosaurs!”</i></p>
+    </section>
+
+    <aside class="magic-panel">
+      <h3>✨ Magic Buttons</h3>
+      <div class="magic-grid">
+        <button class="magic" data-magic="stars">⭐<span>Star Rain</span></button>
+        <button class="magic" data-magic="bubbles">🫧<span>Bubbles</span></button>
+        <button class="magic" data-magic="confetti">🎉<span>Confetti</span></button>
+        <button class="magic" data-magic="rainbow">🌈<span>Rainbow</span></button>
+        <button class="magic" data-magic="hyperspace">💫<span>Warp!</span></button>
+        <button class="magic" data-magic="planets">🪐<span>Pop Planets</span></button>
+        <button class="magic" data-magic="sparklecursor">🪄<span>Magic Wand</span></button>
+        <button class="magic" data-magic="night">🌙<span>Night</span></button>
+        <button class="magic" data-magic="draw">🎨<span>Draw</span></button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Draw overlay -->
+  <div id="drawOverlay" class="overlay" hidden>
+    <div class="draw-card">
+      <h2>🎨 Draw for Divi</h2>
+      <canvas id="drawCanvas" width="600" height="360"></canvas>
+      <div class="draw-actions">
+        <input type="color" id="drawColor" value="#a855f7" />
+        <input type="range" id="drawSize" min="2" max="30" value="8" />
+        <button id="drawClear" class="pill">Clear</button>
+        <button id="drawClose" class="big-btn">Done ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parental modal -->
+  <div id="parentsOverlay" class="overlay" hidden>
+    <div class="parents-card">
+      <div class="parents-header">
+        <h2>🛡️ Parent Dashboard</h2>
+        <button id="parentsClose" class="pill">Close</button>
+      </div>
+      <div id="pinView">
+        <p>Enter your parent PIN to see conversations Divi has had.</p>
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" />
+        <button id="pinBtn" class="big-btn">Unlock</button>
+        <p class="error" id="pinError" hidden>That PIN didn't work. Try again.</p>
+      </div>
+      <div id="convoView" hidden>
+        <div class="convo-list" id="convoList"></div>
+        <div class="convo-detail" id="convoDetail"><p class="muted">Select a conversation to read it.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
